@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAKPO M.S.Doriane | HECM Porto-Novo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: #0a0f1c;
+            color: #e5e9f0;
+            line-height: 1.6;
+        }
+
+        /* Style cyber / tech */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(0, 102, 255, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header avec photo */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path d="M0 0 L100 100 M100 0 L0 100" stroke="%2300ffff" stroke-width="0.5"/></svg>');
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Photo section - STYLE CYBER */
+        .photo-wrapper {
+            position: relative;
+            perspective: 1500px;
+        }
+
+        .photo-cyber {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid #00ffff;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-cyber:hover {
+            transform: rotateY(10deg) rotateX(5deg);
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.5);
+        }
+
+        .photo-cyber img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(0, 102, 255, 0.2));
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+
+        /* Matrice binaire animée (effet cyber) */
+        .binary-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            color: #00ffff;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+            opacity: 0.3;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .binary-rain span {
+            position: absolute;
+            animation: rain 10s linear infinite;
+        }
+
+        @keyframes rain {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(1000%); }
+        }
+
+        /* Hero content */
+        .hero-content {
+            padding-right: 40px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.3rem;
+            color: #8892b0;
+            margin-bottom: 25px;
+            border-left: 4px solid #00ffff;
+            padding-left: 20px;
+        }
+
+        .hero-content .school {
+            display: inline-block;
+            background: rgba(0, 255, 255, 0.1);
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 1px solid #00ffff;
+            color: #00ffff;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00ffff;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #8892b0;
+        }
+
+        /* Compétences */
+        .skills-section {
+            padding: 80px 0;
+            background: rgba(10, 15, 28, 0.9);
+            border-top: 1px solid rgba(0, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .section-title span {
+            color: #00ffff;
+            border-bottom: 2px solid #00ffff;
+            padding-bottom: 10px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            border-color: #00ffff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+        }
+
+        .skill-category h3 {
+            color: #00ffff;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: rgba(0, 255, 255, 0.1);
+            color: #00ffff;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .skill-level {
+            margin-top: 15px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ffff, #0066ff);
+            border-radius: 10px;
+            width: 0;
+            transition: width 1s ease;
+        }
+
+        /* Projets */
+        .projects-section {
+            padding: 80px 0;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: #00ffff;
+            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.2);
+        }
+
+        .project-header {
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), transparent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .project-type {
+            background: #00ffff;
+            color: #0a0f1c;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .project-year {
+            color: #8892b0;
+        }
+
+        .project-body {
+            padding: 25px;
+        }
+
+        .project-body h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .project-body p {
+            color: #8892b0;
+            margin-bottom: 20px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tag {
+            background: rgba(0, 255, 255, 0.05);
+            color: #00ffff;
+            padding: 3px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .project-links a {
+            color: #8892b0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .project-links a:hover {
+            color: #00ffff;
+        }
+
+        /* Formation */
+        .education-section {
+            padding: 80px 0;
+            background: rgba(10, 15, 28, 0.9);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, #00ffff, transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: #00ffff;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px #00ffff;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+            transform: translateX(-10%);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            transform: translateX(10%);
+        }
+
+        .timeline-date {
+            color: #00ffff;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Contact */
+        .contact-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #e5e9f0;
+        }
+
+        .contact-card:hover {
+            border-color: #00ffff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #00ffff;
+            background: transparent;
+            color: #00ffff;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            background: #00ffff;
+            color: #0a0f1c;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #00ffff;
+            color: #0a0f1c;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+                transform: none !important;
+            }
+        }
+
+        /* Animations */
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .glitch:hover {
+            animation: glitch 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="cyber-bg"></div>
+
+    <!-- Section Héro avec votre photo -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="school">Portfolio KAKPO Doriane 🎓 HECM Porto-Novo </div>
+                <h1>Étudiante en Sécurité des Systèmes Informatiques</h1>
+                <div class="subtitle">Passionnée par la cybersécurité et la protection des données</div>
+                <p style="color: #8892b0; margin-bottom: 30px;">
+                    Actuellement en deuxième année à HECM Porto-Novo, je me spécialise dans 
+                    la sécurité informatique. Je recherche un stage pour mettre en pratique 
+                    mes connaissances en cybersécurité et contribuer à la protection des 
+                    systèmes d'information.
+                </p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">2+</div>
+                        <div class="stat-label">Projets académiques</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1</div>
+                        <div class="stat-label">Certifications en cours</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2027</div>
+                        <div class="stat-label">Licence</div>
+                    </div>
+                </div>
+
+                <div>
+                    <a href="#contact" class="btn btn-primary">Me contacter</a>
+                    <a href="#projects" class="btn">Voir mes projets</a>
+                </div>
+            </div>
+
+            <div class="photo-wrapper">
+                <div class="photo-cyber">
+                    <!-- Placez votre photo ici -->
+                    <img src="./Snapchat-908775465.jpg" alt="KAKPO Doriane">
+                    <div class="photo-overlay"></div>
+                </div>
+                <div class="binary-rain">
+                    <span style="left: 10%; animation-delay: 0s;">0 1 1 0 1 0 0 1</span>
+                    <span style="left: 30%; animation-delay: 2s;">1 0 1 1 0 1 1 0</span>
+                    <span style="left: 50%; animation-delay: 4s;">0 0 1 0 1 1 0 1</span>
+                    <span style="left: 70%; animation-delay: 1s;">1 1 0 1 0 0 1 0</span>
+                    <span style="left: 90%; animation-delay: 3s;">0 1 0 0 1 1 0 1</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Compétences -->
+    <section class="skills-section">
+        <div class="container">
+            <h2 class="section-title"><span>Mes compétences</span> en cybersécurité</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>🔐 Sécurité Réseau</h3>
+                    <div class="skill-items">
+                        <span class="skill-tag">Firewall</span>
+                        <span class="skill-tag">VPN</span>
+                        <span class="skill-tag">IDS/IPS</span>
+                        <span class="skill-tag">Wireshark</span>
+                        <span class="skill-tag">TCP/IP</span>
+                    </div>
+                    <div class="skill-level">
+                        <div class="progress-bar"><div class="progress-fill" style="width: 75%"></div></div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>💻 Sécurité Systèmes</h3>
+                    <div class="skill-items">
+                        <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">Windows Server</span>
+                        <!--span class="skill-tag">Active Directory</span-->
+                        <span class="skill-tag">Bash</span>
+                        <span class="skill-tag">PowerShell</span>
+                    </div>
+                    <div class="skill-level">
+                        <div class="progress-bar"><div class="progress-fill" style="width: 70%"></div></div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🛡️ Sécurité Applicative</h3>
+                    <div class="skill-items">
+                        <!--span class="skill-tag">OWASP Top 10</span-->
+                        <span class="skill-tag">SQL Injection</span>
+                        <!--span class="skill-tag">XSS</span-->
+                        <!--span class="skill-tag">Python</span-->
+                        <span class="skill-tag">PHP</span>
+                    </div>
+                    <div class="skill-level">
+                        <div class="progress-bar"><div class="progress-fill" style="width: 65%"></div></div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>📊 Analyse & Conformité</h3>
+                    <div class="skill-items">
+                        <!--span class="skill-tag">RGPD</span>
+                        <span class="skill-tag">ISO 27001</span-->
+                        <span class="skill-tag">Analyse de risques</span>
+                        <span class="skill-tag">Audit</span>
+                    </div>
+                    <div class="skill-level">
+                        <div class="progress-bar"><div class="progress-fill" style="width: 60%"></div></div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🛠️ Outils</h3>
+                    <div class="skill-items">
+                        <span class="skill-tag">Kali Linux</span>
+                        <span class="skill-tag">Metasploit</span>
+                        <span class="skill-tag">Nmap</span>
+                        <span class="skill-tag">Wireshark</span>
+                        <!--span class="skill-tag">Burp Suite</span-->
+                    </div>
+                    <div class="skill-level">
+                        <div class="progress-bar"><div class="progress-fill" style="width: 60%"></div></div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>📚 Soft Skills</h3>
+                    <div class="skill-items">
+                        <span class="skill-tag">Analyse</span>
+                        <span class="skill-tag">Rigueur</span>
+                        <span class="skill-tag">Curiosité</span>
+                        <span class="skill-tag">Travail d'équipe</span>
+                        <span class="skill-tag">Anglais technique</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Projets Académiques -->
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <h2 class="section-title"><span>Mes projets</span> académiques</h2>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-type">Sécurité Réseau</span>
+                        <span class="project-year">2024</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Mise en place d'un firewall avec iptables</h3>
+                        <!--p>Configuration d'un pare-feu sous Linux pour sécuriser un petit réseau d'entreprise. Règles de filtrage, NAT, journalisation des tentatives d'intrusion.</p-->
+                        <p>En cours de téléchargement...</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Linux</span>
+                            <span class="tech-tag">iptables</span>
+                            <span class="tech-tag">Netfilter</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#">🔗 Voir sur GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-type">Sécurité Web</span>
+                        <span class="project-year">2023</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Analyse de vulnérabilités OWASP</h3>
+                        <!--p>Tests d'intrusion sur une application web vulnérable (DVWA). Identification et exploitation des failles SQLi, XSS, CSRF. Rapport d'analyse détaillé.</p-->
+                        <p>En cours de téléchargement...</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">OWASP</span>
+                            <span class="tech-tag">Burp Suite</span>
+                            <span class="tech-tag">SQLmap</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#">🔗 Rapport PDF</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-type">Cryptographie</span>
+                        <span class="project-year">2024</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Implémentation d'un chiffrement RSA</h3>
+                        <p>Développement en Python d'un programme de chiffrement/déchiffrement RSA. Génération de clés, chiffrement asymétrique, signature numérique.Pas vraiment juste dans un CTF</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Cryptographie</span>
+                            <span class="tech-tag">RSA</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#">🔗 Code source</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Formation -->
+    <section class="education-section">
+        <div class="container">
+            <h2 class="section-title"><span>Mon parcours</span> à HECM Porto-Novo</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025-2026 - Présent</div>
+                        <h3>2ème année - Sécurité des Systèmes informatique </h3>
+                        <p>HECM Porto-Novo</p>
+                        <p>Matières principales : Sécurité réseau, Cryptographie, Sécurité applicative, Administration système, Droit du numérique, Analyse</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024 - 2025</div>
+                        <h3>1ère année - Sécurité des Systèmes Informatiques</h3>
+                        <p>HECM Porto-Novo</p>
+                        <p>Bases de l'informatique, Algorithmique, Programmation (HTML5,CSS, C), Réseaux fondamentaux</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024 </div>
+                        <h3>Baccalauréat série D</h3>
+                        <p>CEG1 Avrankou</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications en cours -->
+    <section class="projects-section">
+        <div class="container">
+            <h2 class="section-title"><span>Certifications</span> en préparation</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div style="background: rgba(0,255,255,0.05); padding: 20px; border-radius: 15px; border: 1px solid rgba(0,255,255,0.2);">
+                    <h3 style="color: #00ffff;">🔰 CompTIA Security+</h3>
+                    <p style="color: #8892b0;">Prévue pour lorsque j'aurai les moyens</p>
+                </div>
+                <div style="background: rgba(0,255,255,0.05); padding: 20px; border-radius: 15px; border: 1px solid rgba(0,255,255,0.2);">
+                    <h3 style="color: #00ffff;">🐧 Linux Essentials</h3>
+                    <p style="color: #8892b0;">En cours - 10%</p>
+                </div>
+                <div style="background: rgba(0,255,255,0.05); padding: 20px; border-radius: 15px; border: 1px solid rgba(0,255,255,0.2);">
+                    <h3 style="color: #00ffff;">🌐 Cisco CCNA</h3>
+                    <p style="color: #8892b0;">Module 1 terminé</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title"><span>Contactez-moi</span></h2>
+            <p style="color: #8892b0; margin-bottom: 30px;">Je suis à la recherche d'un stage en cybersécurité pour 2026</p>
+            
+            <div class="contact-grid">
+                <a href="mailto:kakpodoriane41@gmail.com" class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <p>kakpodoriane41@gmail.com</p>
+                </a>
+                
+                <a href="#" class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <h3>Téléphone</h3>
+                    <p>+229 01 41 33 44 19</p>
+                </a>
+                
+                <a href="#" class="contact-card">
+                    <div class="contact-icon">💼</div>
+                    <h3>LinkedIn</h3>
+                    <p>Doriane Kakpo</p>
+                </a>
+                
+                <a href="#" class="contact-card">
+                    <div class="contact-icon">💻</div>
+                    <h3>GitHub</h3>
+                    <p>D0r14n3</p>
+                </a>
+            </div>
+
+            <div style="margin-top: 50px;">
+                <p style="color: #8892b0;">📄 Téléchargez mon CV</p>
+                <a href="#" class="btn">📄 CV (PDF)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 30px; border-top: 1px solid rgba(0,255,255,0.2);">
+        <p style="color: #8892b0;">© 2026 - KAKPO Doriane - HECM Porto-Novo</p>
+    </footer>
+
+    <script>
+        // Animation au scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.skill-category, .project-card, .timeline-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
